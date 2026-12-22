@@ -16,21 +16,59 @@ fuseau: Indian/Mayotte
 # Les deux premiers ont été vérifiés actifs le 21/12/2026.
 # Les requêtes Google Actualités élargissent la récolte à d'autres titres
 # (Mayotte la 1ère, Kwezi, France-Mayotte Matin, presse nationale…).
+# ── Charte éditoriale : le corpus de presse (choix de l'auteur, 22/12/2026) ──
+# Mayotte : presse locale. La Réunion : seulement les articles qui nomment
+# Mayotte, une de ses communes ou un de ses villages (liste lieux_mayotte).
+# Écartés : presse nationale, Google Actualités, Mayotte la 1ère,
+# Réunion la 1ère, Témoignages, sites agrégateurs automatiques.
+# Pour chaque journal : adresses de flux à essayer, puis le site, où le robot
+# cherche le flux annoncé si aucune adresse ne répond (résultat : data/flux.json).
 flux:
   - nom: Le Journal de Mayotte
-    url: https://lejournaldemayotte.yt/feed/
-    local: true
+    origine: Mayotte
+    urls: [https://lejournaldemayotte.yt/feed/]
+    site: https://lejournaldemayotte.yt/
   - nom: Mayotte Hebdo
-    url: https://www.mayottehebdo.com/feed/
-    local: true
-  - nom: Google Actualités · caillassage
-    url: https://news.google.com/rss/search?q=Mayotte+caillassage&hl=fr&gl=FR&ceid=FR:fr
-  - nom: Google Actualités · agression
-    url: https://news.google.com/rss/search?q=Mayotte+agression&hl=fr&gl=FR&ceid=FR:fr
-  - nom: Google Actualités · bus scolaire
-    url: https://news.google.com/rss/search?q=Mayotte+%22bus+scolaire%22&hl=fr&gl=FR&ceid=FR:fr
-  - nom: Google Actualités · coupeurs de route
-    url: https://news.google.com/rss/search?q=Mayotte+%22coupeurs+de+route%22+OR+barrage&hl=fr&gl=FR&ceid=FR:fr
+    origine: Mayotte
+    urls: [https://www.mayottehebdo.com/feed/]
+    site: https://www.mayottehebdo.com/
+  - nom: L'Info Kwezi
+    origine: Mayotte
+    urls: [https://www.linfokwezi.fr/feed/, https://linfokwezi.fr/feed/]
+    site: https://www.linfokwezi.fr/
+  - nom: Imaz Press Réunion
+    origine: La Réunion
+    urls: [https://imazpress.com/rss, https://imazpress.com/feed, https://imazpress.com/rss.xml]
+    site: https://imazpress.com/
+  - nom: Zinfos974
+    origine: La Réunion
+    urls: [https://www.zinfos974.com/xml/syndication.rss, https://www.zinfos974.com/feed/]
+    site: https://www.zinfos974.com/
+  - nom: Le Quotidien de La Réunion
+    origine: La Réunion
+    urls: [https://www.lequotidien.re/feed/]
+    site: https://www.lequotidien.re/
+  - nom: Linfo.re
+    origine: La Réunion
+    urls: [https://www.linfo.re/rss, https://www.linfo.re/feed/]
+    site: https://www.linfo.re/
+
+# Faits archivés mais non comptés dans la carte (sources écartées après coup)
+sources_exclues_du_calcul:
+  - Google Actualités
+
+# Repères pour reconnaître un article réunionnais qui parle de Mayotte
+# (lieux et habitants : Mahorais, Comoriens, Anjouanais, Mohéliens,
+# Grand-Comoriens, Malgaches). Un fait survenu
+# hors de Mayotte (Anjouan, Moroni...) est ensuite écarté par Claude.
+lieux_mayotte: [Mamoudzou, Koungou, Dzaoudzi, Pamandzi, Labattoir, Petite-Terre, Grande-Terre,
+  Dembéni, Bandrélé, Bouéni, Chirongui, Kani-Kéli, Sada, Chiconi, Ouangani, Tsingoni,
+  M'Tsangamouji, M'Tsamboro, Acoua, Bandraboua, Kawéni, Passamainty, Tsoundzou, Cavani,
+  M'Tsapéré, Kahani, Combani, Majicavo, Longoni, Vahibé, Doujani, Tsararano, Mamoudzou,
+  mahorais, mahoraise, mahoraises, Maoré,
+  comorien, comorienne, comoriens, comoriennes, anjouanais, anjouanaise, anjouanaises,
+  mohélien, mohélienne, mohéliens, mohéliennes, grand-comorien, grand-comorienne,
+  grand-comoriens, grand-comoriennes, malgache, malgaches]
 
 # Pré-filtre gratuit avant d'appeler Claude (racines de mots, minuscules)
 mots_cles:
@@ -55,6 +93,22 @@ mots_cles:
   - collège
   - vol avec violence
   - guet-apens
+  # ajoutés par l'auteur (22/12/2026)
+  - viol
+  - chimique
+  - drogue
+  - alcool
+
+# ── Rattrapage des archives ─────────────────────────────────────
+# Premier passage : les 6 derniers mois. Ensuite, à chaque passage (chaque
+# nuit), un mois de plus en arrière, jusqu'à la date limite. Pour arrêter :
+# mois_par_passage: 0. Coût Claude estimé : moins d'un dollar par mois d'archives.
+rattrapage:
+  premier_lot_mois: 6
+  mois_par_passage: 1
+  limite: 2024-01-01
+  max_articles_par_passage: 2000   # garde-fou : le reste est repris au passage suivant
+  pause_secondes: 1.2              # entre deux lectures par Claude
 
 claude:
   modele: claude-haiku-5-5     # le moins cher suffit pour de l'extraction
