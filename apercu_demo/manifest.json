@@ -1,0 +1,46 @@
+{
+ "version": "2026-12-21-demo",
+ "date": "2026-12-21",
+ "fichiers": {
+  "carte": "carte.jpg",
+  "sources": "sources.jpg"
+ },
+ "communes": {
+  "pamandzi": "communes/pamandzi.jpg",
+  "dzaoudzi": "communes/dzaoudzi.jpg",
+  "acoua": "communes/acoua.jpg",
+  "chiconi": "communes/chiconi.jpg",
+  "ouangani": "communes/ouangani.jpg",
+  "sada": "communes/sada.jpg",
+  "kani-keli": "communes/kani-keli.jpg",
+  "m-tsangamouji": "communes/m-tsangamouji.jpg",
+  "boueni": "communes/boueni.jpg",
+  "bandraboua": "communes/bandraboua.jpg",
+  "bandrele": "communes/bandrele.jpg",
+  "dembeni": "communes/dembeni.jpg",
+  "koungou": "communes/koungou.jpg",
+  "tsingoni": "communes/tsingoni.jpg",
+  "chirongui": "communes/chirongui.jpg",
+  "mamoudzou": "communes/mamoudzou.jpg",
+  "m-tsamboro": "communes/m-tsamboro.jpg"
+ },
+ "resume": {
+  "pamandzi": 0.159,
+  "dzaoudzi": 0.141,
+  "acoua": 0.119,
+  "chiconi": 0.093,
+  "ouangani": 0.087,
+  "sada": 0.082,
+  "kani-keli": 0.06,
+  "m-tsangamouji": 0.059,
+  "boueni": 0.056,
+  "bandraboua": 0.051,
+  "bandrele": 0.05,
+  "dembeni": 0.05,
+  "koungou": 0.049,
+  "tsingoni": 0.045,
+  "chirongui": 0.036,
+  "mamoudzou": 0.035,
+  "m-tsamboro": 0.03
+ }
+}

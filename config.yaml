@@ -1,0 +1,82 @@
+# ─────────────────────────────────────────────────────────────
+#  Station de risque perçu — Mayotte
+#  Fichier de réglages : tout ce qu'un artiste peut vouloir
+#  modifier sans toucher au code.
+# ─────────────────────────────────────────────────────────────
+
+# quotidienne : la carte est recalculée chaque matin
+# mensuelle   : la collecte reste quotidienne (les flux RSS ne gardent
+#               que les 20 à 50 derniers articles), mais la carte publiée
+#               n'est renouvelée que le 1er du mois
+publication: quotidienne
+
+fuseau: Indian/Mayotte
+
+# Flux RSS (Really Simple Syndication) surveillés.
+# Les deux premiers ont été vérifiés actifs le 21/12/2026.
+# Les requêtes Google Actualités élargissent la récolte à d'autres titres
+# (Mayotte la 1ère, Kwezi, France-Mayotte Matin, presse nationale…).
+flux:
+  - nom: Le Journal de Mayotte
+    url: https://lejournaldemayotte.yt/feed/
+    local: true
+  - nom: Mayotte Hebdo
+    url: https://www.mayottehebdo.com/feed/
+    local: true
+  - nom: Google Actualités · caillassage
+    url: https://news.google.com/rss/search?q=Mayotte+caillassage&hl=fr&gl=FR&ceid=FR:fr
+  - nom: Google Actualités · agression
+    url: https://news.google.com/rss/search?q=Mayotte+agression&hl=fr&gl=FR&ceid=FR:fr
+  - nom: Google Actualités · bus scolaire
+    url: https://news.google.com/rss/search?q=Mayotte+%22bus+scolaire%22&hl=fr&gl=FR&ceid=FR:fr
+  - nom: Google Actualités · coupeurs de route
+    url: https://news.google.com/rss/search?q=Mayotte+%22coupeurs+de+route%22+OR+barrage&hl=fr&gl=FR&ceid=FR:fr
+
+# Pré-filtre gratuit avant d'appeler Claude (racines de mots, minuscules)
+mots_cles:
+  - agress
+  - caillass
+  - machette
+  - chombo
+  - braquage
+  - coupeur
+  - barrage
+  - rixe
+  - affrontement
+  - bande
+  - violence
+  - racket
+  - bless
+  - poignard
+  - arme blanche
+  - intrusion
+  - bus scolaire
+  - lycée
+  - collège
+  - vol avec violence
+  - guet-apens
+
+claude:
+  modele: claude-haiku-5-5     # le moins cher suffit pour de l'extraction
+  max_articles_par_jour: 60    # garde-fou budgétaire
+
+modele:
+  amorcage_jours: 30           # durée minimale supposée d'observation
+  memoire_jours: 90            # demi-vie de la « mémoire médiatique » (constante τ)
+  rayon_km: 1.5                # « à moins de 1,5 km de chez vous »
+  sigma_lieu_km: 0.8           # flou spatial quand le village est connu
+  sigma_commune_km: 2.5        # flou spatial quand seule la commune est connue
+  horizon_heures: 24
+  # Gravité 1 = menace / dégradation, 2 = violence, 3 = blessé grave ou arme.
+  # Par défaut la probabilité compte les faits (un fait = 1). Si
+  # ponderer_gravite est vrai, un fait grave compte double, une menace demi.
+  ponderer_gravite: false
+  poids_gravite: {1: 0.5, 2: 1.0, 3: 2.0}
+  # Interrupteur artistique : si vrai, un fait repris par 4 médias pèse plus
+  # qu'un fait cité une fois. La carte mesure alors l'écho, pas le fait.
+  amplification_mediatique: false
+
+rendu:
+  largeur: 320
+  hauteur: 240
+  qualite_jpeg: 88
