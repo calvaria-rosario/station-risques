@@ -31,7 +31,9 @@ SCHEMA = {
                         "type": {"type": "string", "enum": [
                             "agression_physique", "vol_avec_violence", "caillassage",
                             "barrage_coupeurs_de_route", "rixe_affrontement",
-                            "intrusion_etablissement", "autre_violence"]},
+                            "intrusion_etablissement", "violence_sexuelle", "autre_violence"]},
+                        "lien_drogue_alcool": {"type": "boolean",
+                                               "description": "Vrai si l'article relie ce fait à la drogue (dont « la chimique ») ou à l'alcool."},
                         "sur_route": {"type": "boolean"},
                         "abords_ecole": {"type": "boolean", "description": "Dans ou près d'un établissement scolaire, ou visant un bus scolaire."},
                         "creneau": {"type": "string", "enum": ["matin", "midi", "apres_midi", "soir", "nuit", "inconnu"]},
@@ -56,6 +58,11 @@ Règles :
 - Un article peut relater plusieurs faits distincts : un élément par fait.
 - N'écris jamais de nom de personne, d'âge, d'origine ni de nationalité.
 - Si le lieu n'est pas à Mayotte, pertinent = false.
+- Une saisie de drogue ou une ivresse sans violence contre une personne
+  n'est pas un fait à relever. Une violence liée à la drogue ou à l'alcool
+  en est un : la relever, avec lien_drogue_alcool = vrai.
+- Un viol ou une agression sexuelle : type violence_sexuelle, sans aucun
+  détail sur la victime.
 - Date de publication de l'article : {date}. Déduis la date du fait
   (« hier soir », « mardi »…) à partir d'elle."""
 
