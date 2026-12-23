@@ -183,6 +183,65 @@ def ecran_sources(res: dict, dest: Path, cfg: dict, demo: bool):
     img.save(dest, "JPEG", quality=cfg["rendu"]["qualite_jpeg"], progressive=False, optimize=False)
 
 
+# ── 3e écran : carte des six derniers mois ──
+# Vert = aucun fait relaté alentour, puis jaune, orange, rouge, bourgogne.
+# Échelle fixe (et non relative au maximum) : d'un mois à l'autre, une même
+# couleur veut toujours dire la même chose.
+PALIERS = [0, 1, 3, 8, 20, 50]  # « faits relatés tout près »
+TEINTES = ["#2f8f4e", "#e8d23a", "#f08a24", "#d7261e", "#8c1236", "#5a0a22"]
+
+
+def _teinte(v):
+    import numpy as np
+    from matplotlib.colors import LinearSegmentedColormap
+    cm = LinearSegmentedColormap.from_list("chaleur", list(zip(np.linspace(0, 1, len(TEINTES)), TEINTES)))
+    return cm(np.interp(v, PALIERS, np.linspace(0, 1, len(PALIERS))))
+
+
+def ecran_chaleur(res: dict, dest: Path, cfg: dict, demo: bool):
+    import numpy as np
+    fig = plt.figure(figsize=(W / 100, H / 100), dpi=100, facecolor=FOND)
+    ax = fig.add_axes([0, 0, 202 / W, 1], facecolor=MER)
+    g, ch = res["grille"], res["chaleur"]
+    im = ax.imshow(_teinte(ch["V"]), origin="lower", interpolation="bilinear",
+                   extent=(g["lons"][0], g["lons"][-1], g["lats"][0], g["lats"][-1]))
+    patch = PathPatch(_chemin(ile()), transform=ax.transData, facecolor="none", edgecolor="none")
+    ax.add_patch(patch)
+    im.set_clip_path(patch)
+    for c in communes():
+        ax.add_patch(PathPatch(_chemin(c["geom"]), facecolor="none", edgecolor=FOND, lw=0.35, alpha=0.6))
+    ax.add_patch(PathPatch(_chemin(ile()), facecolor="none", edgecolor=TRAIT, lw=0.7))
+    ax.set_xlim(LON_MIN, LON_MAX)
+    ax.set_ylim(LAT_MIN, LAT_MAX)
+    ax.set_aspect(1 / 0.9757)
+    ax.axis("off")
+    fig.savefig(dest.with_suffix(".tmp.png"), dpi=100, facecolor=FOND)
+    plt.close(fig)
+
+    img = Image.open(dest.with_suffix(".tmp.png")).convert("RGB")
+    dest.with_suffix(".tmp.png").unlink()
+    d = ImageDraw.Draw(img)
+    x0 = 208
+    d.text((x0, 8), "SIX MOIS", font=police(11, True), fill=BLANC)
+    d.text((x0, 22), "de faits relatés", font=police(9), fill=GRIS)
+    # Barre de dégradé verticale : bourgogne en haut, vert en bas
+    y_haut, y_bas = 44, 164
+    for y in range(y_haut, y_bas + 1):
+        f = (y_bas - y) / (y_bas - y_haut)
+        v = np.interp(f, np.linspace(0, 1, len(PALIERS)), PALIERS)
+        r, gg, b, _ = _teinte(v)
+        d.line([(x0, y), (x0 + 12, y)], fill=(int(r * 255), int(gg * 255), int(b * 255)))
+    for i, (txt) in enumerate(["aucun", "1", "3", "8", "20", "50 +"]):
+        y = y_bas - i * (y_bas - y_haut) / (len(PALIERS) - 1)
+        d.text((x0 + 18, y - 6), txt, font=police(9), fill=BLANC if i else "#7fd39a")
+    d.text((x0, 176), f"{ch['n']} faits relatés", font=police(9), fill=BLANC)
+    d.text((x0, 189), f"depuis {ch['jours']} jours", font=police(9), fill=GRIS)
+    d.text((x0, 209), date_fr(res["date"]), font=police(9), fill=GRIS)
+    if demo:
+        _bandeau_demo(d, (6, 224))
+    img.save(dest, "JPEG", quality=cfg["rendu"]["qualite_jpeg"], progressive=False, optimize=False)
+
+
 def _bandeau_demo(d, xy=(W - 106, 8)):
     d.rectangle([0, 0, W, 3], fill="#e8336d")
     d.text(xy, "DONNÉES FICTIVES", font=police(9, True), fill="#e8336d")
@@ -191,13 +250,13 @@ def _bandeau_demo(d, xy=(W - 106, 8)):
 def tout_rendre(res: dict, public: Path, cfg: dict, demo=False):
     (public / "communes").mkdir(parents=True, exist_ok=True)
     carte(res, public / "carte.jpg", cfg, demo)
-    ecran_sources(res, public / "sources.jpg", cfg, demo)
+    ecran_chaleur(res, public / "chaleur.jpg", cfg, demo)
     for c in res["communes"]:
         ecran_commune(c, res, public / "communes" / f"{c['slug']}.jpg", cfg, demo)
     manifeste = {
         "version": res["date"] + ("-demo" if demo else ""),
         "date": res["date"],
-        "fichiers": {"carte": "carte.jpg", "sources": "sources.jpg"},
+        "fichiers": {"carte": "carte.jpg", "sources": "chaleur.jpg"},
         "communes": {c["slug"]: f"communes/{c['slug']}.jpg" for c in res["communes"]},
         "resume": {c["slug"]: round(c["p_point"], 3) for c in res["communes"]},
     }

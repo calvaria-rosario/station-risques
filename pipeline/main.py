@@ -158,6 +158,13 @@ def main():
         print("[publication] mensuelle : carte inchangée aujourd'hui")
     else:
         evts = lire_jsonl(DATA / "evenements.jsonl")
+        if not args.sans_collecte:
+            from .geocodage import replacer
+            evts, n = replacer(evts)
+            if n:
+                (DATA / "evenements.jsonl").write_text(
+                    "".join(json.dumps(e, ensure_ascii=False) + "\n" for e in evts), encoding="utf-8")
+                print(f"[géocodage] {n} faits replacés au niveau du village")
         # Sources écartées par la charte : leurs faits restent archivés,
         # mais ne comptent pas dans la carte.
         exclues = tuple(cfg.get("sources_exclues_du_calcul", []))

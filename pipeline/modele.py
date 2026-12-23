@@ -140,7 +140,21 @@ def calculer(evts: list[dict], cfg: dict, aujourdhui: date, debut_collecte: date
             axes[e["axe"].upper().replace(" ", "")] += e["_w"]
     lam_ile = sum(e["_w"] for e in faits) / tau_eff
 
+    # Carte des six mois (3e écran) : chaque fait relaté depuis 180 jours
+    # rayonne autour de son lieu (ou du centre de sa commune) ; la valeur
+    # d'un point ≈ nombre de faits relatés tout près. Pas d'oubli progressif.
+    ch = m.get("chaleur", {})
+    jours = ch.get("jours", 180)
+    chaleur = np.zeros((len(lats), len(lons)))
+    n_chaleur = 0
+    for e in faits:
+        if e["_age"] < jours:
+            n_chaleur += 1
+            s = ch.get("sigma_lieu_km", 1.0) if e["precision"] == "lieu" else ch.get("sigma_commune_km", 1.8)
+            chaleur += np.exp(-((X - e["_x"]) ** 2 + (Y - e["_y"]) ** 2) / (2 * s * s))
+
     return {
+        "chaleur": {"V": chaleur, "jours": jours, "n": n_chaleur},
         "date": aujourdhui.isoformat(),
         "debut_collecte": debut_collecte.isoformat(),
         "tau": tau, "rayon_km": R, "horizon_h": m["horizon_heures"],
