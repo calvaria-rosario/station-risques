@@ -254,7 +254,8 @@ def tout_rendre(res: dict, public: Path, cfg: dict, demo=False):
     for c in res["communes"]:
         ecran_commune(c, res, public / "communes" / f"{c['slug']}.jpg", cfg, demo)
     manifeste = {
-        "version": res["date"] + ("-demo" if demo else ""),
+        # Date + heure : la station retélécharge même après un second calcul le même jour.
+        "version": res["date"] + __import__("time").strftime("T%H%M%S") + ("-demo" if demo else ""),
         "date": res["date"],
         "fichiers": {"carte": "carte.jpg", "sources": "chaleur.jpg"},
         "communes": {c["slug"]: f"communes/{c['slug']}.jpg" for c in res["communes"]},
