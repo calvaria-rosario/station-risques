@@ -1,0 +1,47 @@
+{
+ "date": "2026-12-23",
+ "flux": {
+  "Le Journal de Mayotte": {
+   "origine": "Mayotte",
+   "adresse": "https://lejournaldemayotte.yt/feed/",
+   "entrees": 30,
+   "retenues": 0
+  },
+  "Mayotte Hebdo": {
+   "origine": "Mayotte",
+   "adresse": "https://www.mayottehebdo.com/feed/",
+   "entrees": 10,
+   "retenues": 1
+  },
+  "L'Info Kwezi": {
+   "origine": "Mayotte",
+   "adresse": "https://www.linfokwezi.fr/feed/",
+   "entrees": 10,
+   "retenues": 0
+  },
+  "Imaz Press Réunion": {
+   "origine": "La Réunion",
+   "adresse": "https://imazpress.com/feed",
+   "entrees": 10,
+   "retenues": 0
+  },
+  "Zinfos974": {
+   "origine": "La Réunion",
+   "adresse": null,
+   "entrees": 0,
+   "retenues": 0
+  },
+  "Le Quotidien de La Réunion": {
+   "origine": "La Réunion",
+   "adresse": null,
+   "entrees": 0,
+   "retenues": 0
+  },
+  "Linfo.re": {
+   "origine": "La Réunion",
+   "adresse": null,
+   "entrees": 0,
+   "retenues": 0
+  }
+ }
+}
