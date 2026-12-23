@@ -73,5 +73,289 @@
  "jamaïque|koungou": null,
  "tsoundzou|bandrélé": null,
  "vahibé|mamoudzou": null,
- "vahibé|dzaoudzi": null
+ "vahibé|dzaoudzi": null,
+ "v2|vahibé|mamoudzou": [
+  45.1768384,
+  -12.7908971
+ ],
+ "v2|vahibé|chirongui": [
+  45.1768384,
+  -12.7908971
+ ],
+ "v2|kawéni|mamoudzou": [
+  45.2247989,
+  -12.772728
+ ],
+ "v2|plage de tanaraki|m'tsangamouji": [
+  45.0690771,
+  -12.7593447
+ ],
+ "v2|barakani|ouangani": [
+  45.1311297,
+  -12.8391335
+ ],
+ "v2|collège de m'tsangamouji|m'tsangamouji": [
+  45.080337,
+  -12.757054
+ ],
+ "v2|n'gouja|m'tsamboro": [
+  45.0858454,
+  -12.9625617
+ ],
+ "v2|tsararano|dembéni": [
+  45.1716714,
+  -12.8365395
+ ],
+ "v2|tsararano|tsingoni": [
+  45.1716714,
+  -12.8365395
+ ],
+ "v2|tsararano|mamoudzou": [
+  45.1899153,
+  -12.8331555
+ ],
+ "v2|tsoundzou|bandrélé": [
+  45.2051474,
+  -12.80724
+ ],
+ "v2|passamainty|mamoudzou": [
+  45.20916,
+  -12.8011275
+ ],
+ "v2|kahani|kani-kéli": [
+  45.1317017,
+  -12.8239072
+ ],
+ "v2|hamouro|chirongui": [
+  45.2149911,
+  -12.8812798
+ ],
+ "v2|marché couvert|mamoudzou": [
+  45.2329008,
+  -12.7772815
+ ],
+ "v2|lycée gustave-eiffel de kahani|ouangani": [
+  45.1298805,
+  -12.8231135
+ ],
+ "v2|kahani|ouangani": [
+  45.1317017,
+  -12.8239072
+ ],
+ "v2|kawéni|koungou": [
+  45.2247989,
+  -12.772728
+ ],
+ "v2|kwalé et la gouloué|mamoudzou": null,
+ "v2|kahani|chiconi": [
+  45.1232476,
+  -12.818139
+ ],
+ "v2|carrefour du collège d'ouangani|ouangani": null,
+ "v2|petite-terre|pamandzi": [
+  45.2812242,
+  -12.788324
+ ],
+ "v2|mirereni|tsingoni": [
+  45.1404833,
+  -12.7897733
+ ],
+ "v2|passamainty|m'tsangamouji": [
+  45.20916,
+  -12.8011275
+ ],
+ "v2|tsararano-ongoujou|tsingoni": null,
+ "v2|kawéni, quartier bandrajou|mamoudzou": [
+  45.2212766,
+  -12.7645772
+ ],
+ "v2|kawéni|dzaoudzi": [
+  45.2247989,
+  -12.772728
+ ],
+ "v2|commerce de mtsangamouji|m'tsangamouji": null,
+ "v2|doujani|mamoudzou": [
+  45.2154631,
+  -12.7957353
+ ],
+ "v2|mtsapéré|mamoudzou": null,
+ "v2|bouyouni|bandrélé": [
+  45.1397595,
+  -12.7357368
+ ],
+ "v2|doujani 2|mamoudzou": [
+  45.216034,
+  -12.795472
+ ],
+ "v2|m'tsamoudou|bandrélé": [
+  45.1736103,
+  -12.9625378
+ ],
+ "v2|ironi bé|mamoudzou": [
+  45.1929883,
+  -12.8274442
+ ],
+ "v2|ironi-bé|mamoudzou": [
+  45.1929883,
+  -12.8274442
+ ],
+ "v2|m'gombani|mamoudzou": [
+  45.2329626,
+  -12.7828363
+ ],
+ "v2|mtsamoudou|bandrélé": [
+  45.1719832,
+  -12.9632302
+ ],
+ "v2|kahani|chirongui": [
+  45.1317017,
+  -12.8239072
+ ],
+ "v2|lycée de dembéni|dembéni": [
+  45.1690604,
+  -12.8383151
+ ],
+ "v2|la vigie|mamoudzou": [
+  45.2887858,
+  -12.791805
+ ],
+ "v2|dapani|bandrélé": [
+  45.1607517,
+  -12.9711781
+ ],
+ "v2|barakani|koungou": [
+  45.1311297,
+  -12.8391335
+ ],
+ "v2|nyambadao|bandrélé": [
+  45.2016941,
+  -12.8932327
+ ],
+ "v2|espace coralium|dembéni": null,
+ "v2|vahibé|pamandzi": [
+  45.1768384,
+  -12.7908971
+ ],
+ "v2|massimoni|mamoudzou": [
+  45.2171233,
+  -12.7831972
+ ],
+ "v2|vahibé|dembéni": [
+  45.1768384,
+  -12.7908971
+ ],
+ "v2|place de la république|mamoudzou": [
+  45.2333023,
+  -12.7773318
+ ],
+ "v2|kaweni|mamoudzou": [
+  45.2247989,
+  -12.772728
+ ],
+ "v2|combani et miréréni|tsingoni": [
+  45.1341281,
+  -12.7905288
+ ],
+ "v2|tsararano|chirongui": [
+  45.1716714,
+  -12.8365395
+ ],
+ "v2|stade de sada|sada": [
+  45.1061155,
+  -12.8478881
+ ],
+ "v2|miréréni|m'tsangamouji": [
+  45.1404833,
+  -12.7897733
+ ],
+ "v2|combani|chirongui": [
+  45.1326194,
+  -12.7871723
+ ],
+ "v2|tsararano|ouangani": [
+  45.1716714,
+  -12.8365395
+ ],
+ "v2|entre tsararano et ongoujou|mamoudzou": null,
+ "v2|ongoujou|acoua": [
+  45.1580775,
+  -12.8390949
+ ],
+ "v2|plage d'acoua|acoua": [
+  45.0568677,
+  -12.7259921
+ ],
+ "v2|tsoundzou|tsingoni": [
+  45.2051474,
+  -12.80724
+ ],
+ "v2|majicavo koropa|koungou": [
+  45.2190802,
+  -12.7442495
+ ],
+ "v2|iloni|dembéni": [
+  45.1945803,
+  -12.8479747
+ ],
+ "v2|tsoundzou 2|bandrélé": [
+  45.1992405,
+  -12.8159683
+ ],
+ "v2|près de la mairie de mamoudzou|mamoudzou": null,
+ "v2|miréréni bé|chirongui": [
+  45.1529591,
+  -12.9058429
+ ],
+ "v2|passamaïnti|acoua": [
+  45.2115823,
+  -12.8008826
+ ],
+ "v2|coconi|m'tsangamouji": [
+  45.1354533,
+  -12.8342807
+ ],
+ "v2|cinéma|chirongui": [
+  45.2307748,
+  -12.7794661
+ ],
+ "v2|kahani|bandrélé": [
+  45.1317017,
+  -12.8239072
+ ],
+ "v2|centre de vacances|acoua": null,
+ "v2|longoni|mamoudzou": [
+  45.1631604,
+  -12.7344866
+ ],
+ "v2|mgambani|bandrélé": null,
+ "v2|festival d'acoua|acoua": null,
+ "v2|doujani|bandraboua": [
+  45.2154631,
+  -12.7957353
+ ],
+ "v2|majicavo lamir|koungou": [
+  45.2312179,
+  -12.7538017
+ ],
+ "v2|doujani|bandrélé": [
+  45.2154631,
+  -12.7957353
+ ],
+ "v2|musicale plage|bandrélé": [
+  45.1848027,
+  -12.9190634
+ ],
+ "v2|près de la barge|mamoudzou": null,
+ "v2|mzouazia|bandrélé": [
+  45.1039888,
+  -12.9262282
+ ],
+ "v2|jamaïque|koungou": [
+  45.0611378,
+  -12.7221979
+ ],
+ "v2|vahibé|dzaoudzi": [
+  45.1768384,
+  -12.7908971
+ ]
 }
