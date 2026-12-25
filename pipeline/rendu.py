@@ -17,7 +17,7 @@ from matplotlib.patches import PathPatch  # noqa: E402
 from matplotlib.path import Path as MPath  # noqa: E402
 from PIL import Image, ImageDraw, ImageFont  # noqa: E402
 
-from .communes import LAT_MAX, LAT_MIN, LON_MAX, LON_MIN, communes, ile  # noqa: E402
+from .communes import LAT_MAX, LAT_MIN, LON_MAX, LON_MIN, ile  # noqa: E402
 from .modele import niveau  # noqa: E402
 
 W, H = 320, 240
@@ -70,8 +70,6 @@ def carte(res: dict, dest: Path, cfg: dict, demo: bool):
     cs.set_clip_path(patch)
     lignes = ax.contour(g["lons"], g["lats"], g["P"], levels=[0.10, 0.25, 0.50], colors=FOND, linewidths=0.5)
     lignes.set_clip_path(patch)
-    for c in communes():
-        ax.add_patch(PathPatch(_chemin(c["geom"]), facecolor="none", edgecolor="#0b1219", lw=0.35, alpha=0.8))
     ax.add_patch(PathPatch(_chemin(ile()), facecolor="none", edgecolor=TRAIT, lw=0.7))
     ax.set_xlim(LON_MIN, LON_MAX)
     ax.set_ylim(LAT_MIN, LAT_MAX)
@@ -183,12 +181,13 @@ def ecran_sources(res: dict, dest: Path, cfg: dict, demo: bool):
     img.save(dest, "JPEG", quality=cfg["rendu"]["qualite_jpeg"], progressive=False, optimize=False)
 
 
-# ── 3e écran : carte des six derniers mois ──
-# Vert = aucun fait relaté alentour, puis jaune, orange, rouge, bourgogne.
-# Échelle fixe (et non relative au maximum) : d'un mois à l'autre, une même
-# couleur veut toujours dire la même chose.
-PALIERS = [0, 1, 3, 8, 20, 50]  # « faits relatés tout près »
+# ── 3e écran : taux sur six mois, sans limites administratives ──
+# Vert = des habitants, aucun fait relaté ; puis jaune, orange, rouge,
+# bourgogne. Gris = personne n'y vit. Échelle fixe (faits relatés pour
+# 10 000 habitants en six mois) : une couleur garde son sens d'un mois à l'autre.
+PALIERS = [0, 2, 5, 10, 20, 40]
 TEINTES = ["#2f8f4e", "#e8d23a", "#f08a24", "#d7261e", "#8c1236", "#5a0a22"]
+INHABITE = "#3b434c"
 
 
 def _teinte(v):
@@ -198,18 +197,26 @@ def _teinte(v):
     return cm(np.interp(v, PALIERS, np.linspace(0, 1, len(PALIERS))))
 
 
+def _virgule(x, d=1):
+    return f"{x:.{d}f}".replace(".", ",")
+
+
 def ecran_chaleur(res: dict, dest: Path, cfg: dict, demo: bool):
     import numpy as np
+    from matplotlib.colors import to_rgba
     fig = plt.figure(figsize=(W / 100, H / 100), dpi=100, facecolor=FOND)
     ax = fig.add_axes([0, 0, 202 / W, 1], facecolor=MER)
     g, ch = res["grille"], res["chaleur"]
-    im = ax.imshow(_teinte(ch["V"]), origin="lower", interpolation="bilinear",
-                   extent=(g["lons"][0], g["lons"][-1], g["lats"][0], g["lats"][-1]))
+    rgba = _teinte(ch["V"])
+    rgba[~ch["habite"]] = to_rgba(INHABITE)
+    rgba[~ch["terre"]] = (0, 0, 0, 0)
+    pas = g["lons"][1] - g["lons"][0]
+    im = ax.imshow(rgba, origin="lower", interpolation="bilinear",
+                   extent=(g["lons"][0] - pas / 2, g["lons"][-1] + pas / 2,
+                           g["lats"][0] - pas / 2, g["lats"][-1] + pas / 2))
     patch = PathPatch(_chemin(ile()), transform=ax.transData, facecolor="none", edgecolor="none")
     ax.add_patch(patch)
     im.set_clip_path(patch)
-    for c in communes():
-        ax.add_patch(PathPatch(_chemin(c["geom"]), facecolor="none", edgecolor=FOND, lw=0.35, alpha=0.6))
     ax.add_patch(PathPatch(_chemin(ile()), facecolor="none", edgecolor=TRAIT, lw=0.7))
     ax.set_xlim(LON_MIN, LON_MAX)
     ax.set_ylim(LAT_MIN, LAT_MAX)
@@ -223,20 +230,24 @@ def ecran_chaleur(res: dict, dest: Path, cfg: dict, demo: bool):
     d = ImageDraw.Draw(img)
     x0 = 208
     d.text((x0, 8), "SIX MOIS", font=police(11, True), fill=BLANC)
-    d.text((x0, 22), "de faits relatés", font=police(9), fill=GRIS)
-    # Barre de dégradé verticale : bourgogne en haut, vert en bas
-    y_haut, y_bas = 44, 164
+    d.text((x0, 22), "faits relatés", font=police(9), fill=GRIS)
+    d.text((x0, 33), "pour 10 000 hab.", font=police(9), fill=GRIS)
+    y_haut, y_bas = 54, 144
     for y in range(y_haut, y_bas + 1):
         f = (y_bas - y) / (y_bas - y_haut)
         v = np.interp(f, np.linspace(0, 1, len(PALIERS)), PALIERS)
         r, gg, b, _ = _teinte(v)
         d.line([(x0, y), (x0 + 12, y)], fill=(int(r * 255), int(gg * 255), int(b * 255)))
-    for i, (txt) in enumerate(["aucun", "1", "3", "8", "20", "50 +"]):
+    for i, txt in enumerate(["aucun", "2", "5", "10", "20", "40 +"]):
         y = y_bas - i * (y_bas - y_haut) / (len(PALIERS) - 1)
         d.text((x0 + 18, y - 6), txt, font=police(9), fill=BLANC if i else "#7fd39a")
-    d.text((x0, 176), f"{ch['n']} faits relatés", font=police(9), fill=BLANC)
-    d.text((x0, 189), f"depuis {ch['jours']} jours", font=police(9), fill=GRIS)
-    d.text((x0, 209), date_fr(res["date"]), font=police(9), fill=GRIS)
+    d.rectangle([x0, 152, x0 + 12, 162], fill=INHABITE)
+    d.text((x0 + 18, 151), "inhabité", font=police(9), fill=GRIS)
+    if ch.get("taux_ile") is not None:
+        d.text((x0, 174), "Île entière", font=police(9), fill=GRIS)
+        d.text((x0, 186), _virgule(ch["taux_ile"]), font=police(13, True), fill=tuple(int(255 * c) for c in _teinte(ch["taux_ile"])[:3]))
+    d.text((x0, 207), f"{ch['n']} faits · {ch['jours']} j", font=police(9), fill=GRIS)
+    d.text((x0, 220), date_fr(res["date"]), font=police(9), fill=GRIS)
     if demo:
         _bandeau_demo(d, (6, 224))
     img.save(dest, "JPEG", quality=cfg["rendu"]["qualite_jpeg"], progressive=False, optimize=False)

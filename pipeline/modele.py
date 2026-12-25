@@ -140,21 +140,10 @@ def calculer(evts: list[dict], cfg: dict, aujourdhui: date, debut_collecte: date
             axes[e["axe"].upper().replace(" ", "")] += e["_w"]
     lam_ile = sum(e["_w"] for e in faits) / tau_eff
 
-    # Carte des six mois (3e écran) : chaque fait relaté depuis 180 jours
-    # rayonne autour de son lieu (ou du centre de sa commune) ; la valeur
-    # d'un point ≈ nombre de faits relatés tout près. Pas d'oubli progressif.
-    ch = m.get("chaleur", {})
-    jours = ch.get("jours", 180)
-    chaleur = np.zeros((len(lats), len(lons)))
-    n_chaleur = 0
-    for e in faits:
-        if e["_age"] < jours:
-            n_chaleur += 1
-            s = ch.get("sigma_lieu_km", 1.0) if e["precision"] == "lieu" else ch.get("sigma_commune_km", 1.8)
-            chaleur += np.exp(-((X - e["_x"]) ** 2 + (Y - e["_y"]) ** 2) / (2 * s * s))
+    chaleur = carte_six_mois(faits, lons, lats, m.get("chaleur", {}))
 
     return {
-        "chaleur": {"V": chaleur, "jours": jours, "n": n_chaleur},
+        "chaleur": chaleur,
         "date": aujourdhui.isoformat(),
         "debut_collecte": debut_collecte.isoformat(),
         "tau": tau, "rayon_km": R, "horizon_h": m["horizon_heures"],
@@ -168,3 +157,87 @@ def calculer(evts: list[dict], cfg: dict, aujourdhui: date, debut_collecte: date
         "n_faits_90j": sum(1 for e in faits if e["_age"] < 90),
         "echos": Counter(s for e in faits for s in e["sources"]),
     }
+
+
+def carte_six_mois(faits: list[dict], lons, lats, ch: dict) -> dict:
+    """3e écran : taux de faits relatés pour 10 000 habitants, sur six mois.
+
+    Sans limites administratives : la carte est calculée case par case.
+    • Un fait placé à son village est réparti sur les maisons proches (1 km).
+    • Un fait connu seulement par sa commune est réparti sur les zones
+      habitées de la commune, au prorata des habitants (cartographie
+      dasymétrique), au lieu d'être posé en son centre.
+    • Les faits et les habitants sont ensuite lissés (1 km) sans franchir
+      la mer : chaque île (Grande-Terre, Petite-Terre, îlots) à part.
+    • Taux = faits lissés / habitants lissés × 10 000.
+    • Zones sans habitants : grises (pas de taux possible).
+    """
+    from scipy.ndimage import gaussian_filter, label
+    from shapely import contains_xy
+
+    from .communes import communes, ile
+    from .population import grille
+
+    jours = ch.get("jours", 180)
+    pas_km = PAS_DEG * KM_PAR_DEG_LAT
+    LON, LAT = np.meshgrid(lons, lats)
+    X = (LON - LON_MIN) * KM_PAR_DEG_LON
+    Y = (LAT - LAT_MIN) * KM_PAR_DEG_LAT
+    terre = contains_xy(ile(), LON, LAT)
+    P = grille(lons, lats, PAS_DEG)
+    avec_population = P is not None
+    if not avec_population:          # repli : tout le monde partout
+        P = terre * 1.0
+    terre = terre | (P > 0)
+    P = P * terre
+    iles, n_iles = label(terre)
+    id_com = np.full(terre.shape, -1)
+    for k, c in enumerate(communes()):
+        id_com[contains_xy(c["geom"], LON, LAT)] = k
+    noms = {c["nom"]: k for k, c in enumerate(communes())}
+
+    F = np.zeros_like(P)
+    n = 0
+    s_lieu = ch.get("rayon_village_km", 1.0)
+    for e in faits:
+        if e["_age"] >= jours:
+            continue
+        n += 1
+        w = None
+        if e["precision"] == "lieu":
+            d2 = (X - e["_x"]) ** 2 + (Y - e["_y"]) ** 2
+            noyau = np.exp(-d2 / (2 * s_lieu ** 2))
+            a, b = np.unravel_index(np.argmin(np.where(terre, d2, np.inf)), d2.shape)
+            meme_ile = iles == iles[a, b]
+            w = P * noyau * meme_ile
+            if w.sum() <= 0:
+                w = noyau * meme_ile
+        else:
+            k = noms.get(e["commune"])
+            if k is not None:
+                w = P * (id_com == k)
+                if w.sum() <= 0:
+                    w = (terre & (id_com == k)) * 1.0
+        if w is None or w.sum() <= 0:
+            continue
+        F += w / w.sum()
+
+    sig = ch.get("lissage_km", 1.0) / pas_km
+    SF = np.zeros_like(P)
+    SP = np.zeros_like(P)
+    for c in range(1, n_iles + 1):
+        mm = iles == c
+        SF += gaussian_filter(F * mm, sig, mode="constant") * mm
+        SP += gaussian_filter(P * mm, sig, mode="constant") * mm
+    # Plancher : un hameau compte au moins pour `plancher` habitants par
+    # case lissée, pour qu'un seul fait n'y donne pas un taux absurde.
+    plancher = ch.get("plancher_habitants", 25)
+    taux = np.where(terre, SF / np.maximum(SP, plancher) * 10000, 0)
+    if avec_population:
+        habite = gaussian_filter(P, 0.25 / pas_km, mode="constant") > ch.get("seuil_habite", 1.5)
+    else:
+        habite = terre.copy()
+    pop = P.sum()
+    return {"V": taux, "habite": habite, "terre": terre, "jours": jours, "n": n,
+            "population": round(pop) if avec_population else None,
+            "taux_ile": n / pop * 10000 if avec_population and pop else None}
