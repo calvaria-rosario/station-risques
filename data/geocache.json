@@ -393,5 +393,26 @@
  "v2|sakouli|bandrélé": [
   45.2132646,
   -12.8884041
+ ],
+ "v2|cascade de soulou|tsingoni": [
+  45.1018193,
+  -12.7804835
+ ],
+ "v2|pont de tsoundzou|bandrélé": [
+  45.202189,
+  -12.8101395
+ ],
+ "v2|centre pénitentiaire de majicavo|mamoudzou": [
+  45.2280885,
+  -12.7517224
+ ],
+ "v2|majicavo|koungou": [
+  45.2190802,
+  -12.7442495
+ ],
+ "v2|maison d'arrêt de majicavo|koungou": null,
+ "v2|centre-ville|mamoudzou": [
+  45.1032625,
+  -12.9280864
  ]
 }
