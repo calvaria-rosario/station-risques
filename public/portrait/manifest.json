@@ -1,0 +1,68 @@
+{
+ "version": "2026-12-25T101822",
+ "date": "2026-12-25",
+ "orientation": "portrait",
+ "fichiers": {
+  "carte": "carte.jpg",
+  "sources": "chaleur.jpg",
+  "calques": [
+   "calques-1.jpg",
+   "calques-2.jpg",
+   "calques-3.jpg"
+  ]
+ },
+ "animations": {
+  "sources": [
+   "chaleur-01.jpg",
+   "chaleur-02.jpg",
+   "chaleur-03.jpg",
+   "chaleur-04.jpg",
+   "chaleur-05.jpg",
+   "chaleur-06.jpg",
+   "chaleur-07.jpg",
+   "chaleur-08.jpg",
+   "chaleur-09.jpg",
+   "chaleur-10.jpg",
+   "chaleur-11.jpg",
+   "chaleur-12.jpg"
+  ]
+ },
+ "communes": {
+  "ouangani": "communes/ouangani.jpg",
+  "dembeni": "communes/dembeni.jpg",
+  "mamoudzou": "communes/mamoudzou.jpg",
+  "chiconi": "communes/chiconi.jpg",
+  "chirongui": "communes/chirongui.jpg",
+  "bandrele": "communes/bandrele.jpg",
+  "tsingoni": "communes/tsingoni.jpg",
+  "koungou": "communes/koungou.jpg",
+  "sada": "communes/sada.jpg",
+  "acoua": "communes/acoua.jpg",
+  "m-tsangamouji": "communes/m-tsangamouji.jpg",
+  "kani-keli": "communes/kani-keli.jpg",
+  "pamandzi": "communes/pamandzi.jpg",
+  "boueni": "communes/boueni.jpg",
+  "dzaoudzi": "communes/dzaoudzi.jpg",
+  "bandraboua": "communes/bandraboua.jpg",
+  "m-tsamboro": "communes/m-tsamboro.jpg"
+ },
+ "resume": {
+  "ouangani": 0.018,
+  "dembeni": 0.018,
+  "mamoudzou": 0.018,
+  "chiconi": 0.015,
+  "chirongui": 0.014,
+  "bandrele": 0.013,
+  "tsingoni": 0.008,
+  "koungou": 0.007,
+  "sada": 0.005,
+  "acoua": 0.005,
+  "m-tsangamouji": 0.004,
+  "kani-keli": 0.004,
+  "pamandzi": 0.004,
+  "boueni": 0.003,
+  "dzaoudzi": 0.003,
+  "bandraboua": 0.002,
+  "m-tsamboro": 0.002
+ }
+}

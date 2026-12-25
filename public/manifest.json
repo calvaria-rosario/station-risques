@@ -1,5 +1,5 @@
 {
- "version": "2026-12-25T035454",
+ "version": "2026-12-25T101822",
  "date": "2026-12-25",
  "fichiers": {
   "carte": "carte.jpg",
@@ -40,7 +40,7 @@
   "pamandzi": 0.004,
   "boueni": 0.003,
   "dzaoudzi": 0.003,
-  "bandraboua": 0.003,
+  "bandraboua": 0.002,
   "m-tsamboro": 0.002
  }
 }
