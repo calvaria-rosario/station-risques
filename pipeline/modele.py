@@ -28,18 +28,19 @@ PAS_DEG = 0.0018  # ≈ 200 m
 
 
 def niveau(p: float) -> tuple[str, str]:
-    """Vocabulaire météorologique et couleur (RVB hexadécimal)."""
+    """Échelle de l'œuvre (mots de l'auteur, 25/12) et couleur (RVB hexadécimal).
+    Hors du paradigme météo : de la voix discordante à la fureur du nombre."""
     if p < 0.03:
-        # Titre de l'œuvre (choix de l'auteur, 25/12) : quand la presse ne
-        # prédit presque rien ici, la station rend son « rapport minoritaire ».
+        # Titre de l'œuvre : quand presque rien n'est prédit ici, la station
+        # rend son « rapport minoritaire ».
         return "Rapport minoritaire", "#7fb7d9"
     if p < 0.10:
-        return "Voilé", "#c9d66b"
+        return "Mauvais présage", "#c9d66b"
     if p < 0.25:
-        return "Nuageux", "#f2c14e"
+        return "Turbulences", "#f2c14e"
     if p < 0.50:
-        return "Orageux", "#f07b3f"
-    return "Tempête", "#e8336d"
+        return "Précrime", "#f07b3f"
+    return "Fureur majoritaire", "#e8336d"
 
 
 def _valide(e: dict) -> bool:
