@@ -87,7 +87,7 @@ def carte(res: dict, dest: Path, cfg: dict, demo: bool):
     y = 44
     for mot, coul in reversed(list(zip(MOTS, COULEURS))):
         d.rectangle([x0, y, x0 + 12, y + 12], fill=coul)
-        d.text((x0 + 18, y), mot, font=police(10), fill=BLANC)
+        d.text((x0 + 18, y + (1 if len(mot) > 12 else 0)), mot, font=police(9 if len(mot) > 12 else 10), fill=BLANC)
         y += 18
     d.text((x0, y + 6), "Île entière", font=police(9), fill=GRIS)
     d.text((x0, y + 18), pct(res["p_ile"]), font=police(16, True), fill=niveau(res["p_ile"])[1])
@@ -121,8 +121,14 @@ def ecran_commune(c: dict, res: dict, dest: Path, cfg: dict, demo: bool):
     img = Image.new("RGB", (W, H), FOND)
     d = ImageDraw.Draw(img)
     d.text((12, 8), f"{c['nom'].upper()}  ·  {date_fr(res['date'])}", font=police(10), fill=GRIS)
-    d.text((12, 24), mot, font=police(30, True), fill=coul)
-    d.text((12, 62), pct(c["p_point"]), font=police(46, True), fill=BLANC)
+    if len(mot) > 12:            # « Rapport minoritaire » sur deux lignes
+        l1, l2 = mot.split(" ", 1)
+        d.text((12, 20), l1, font=police(24, True), fill=coul)
+        d.text((12, 46), l2, font=police(24, True), fill=coul)
+        d.text((12, 78), pct(c["p_point"]), font=police(40, True), fill=BLANC)
+    else:
+        d.text((12, 24), mot, font=police(30, True), fill=coul)
+        d.text((12, 62), pct(c["p_point"]), font=police(46, True), fill=BLANC)
     r = res["rayon_km"]
     legende = ["probabilité qu'une", "agression soit relatée", f"dans les {res['horizon_h']} h à moins", f"de {str(r).replace('.', ',')} km du centre"]
     for i, l in enumerate(legende):

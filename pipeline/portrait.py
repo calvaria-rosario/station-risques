@@ -54,13 +54,22 @@ def ecran_commune(c, res, dest, cfg, demo):
     d = ImageDraw.Draw(img)
     d.text((12, 10), c["nom"].upper(), font=police(11, True), fill=BLANC)
     d.text((12, 26), date_fr(res["date"]), font=police(9), fill=GRIS)
-    d.text((12, 44), mot, font=police(28 if len(mot) > 8 else 32, True), fill=coul)
-    d.text((10, 84), pct(c["p_point"]), font=police(44, True), fill=BLANC)
-    img.paste(_mini_ile(c["centre"], (52, 62)), (178, 90))
+    y_leg = 144
+    if len(mot) > 12:            # « Rapport minoritaire » sur deux lignes
+        l1, l2 = mot.split(" ", 1)
+        d.text((12, 42), l1, font=police(26, True), fill=coul)
+        d.text((12, 70), l2, font=police(26, True), fill=coul)
+        d.text((10, 102), pct(c["p_point"]), font=police(38, True), fill=BLANC)
+        img.paste(_mini_ile(c["centre"], (52, 62)), (178, 104))
+        y_leg = 152
+    else:
+        d.text((12, 44), mot, font=police(28 if len(mot) > 8 else 32, True), fill=coul)
+        d.text((10, 84), pct(c["p_point"]), font=police(44, True), fill=BLANC)
+        img.paste(_mini_ile(c["centre"], (52, 62)), (178, 90))
     r = str(res["rayon_km"]).replace(".", ",")
     for i, l in enumerate(["probabilité qu'une agression", "soit relatée dans les "
                            f"{res['horizon_h']} h", f"à moins de {r} km du centre"]):
-        d.text((12, 144 + i * 13), l, font=police(10), fill=GRIS)
+        d.text((12, y_leg + i * 12), l, font=police(10), fill=GRIS)
     d.line([12, 192, 228, 192], fill="#26323d")
     fleche = {1: "↗ hausse", -1: "↘ baisse", 0: "→ stable"}[c["tendance"]]
     lignes = [("Toute la commune", pct(c["p_commune"]), fleche),
@@ -255,7 +264,7 @@ def tout_rendre_portrait(res, public, cfg, demo, version):
     (public / "communes").mkdir(parents=True, exist_ok=True)
     carte(res, public / "carte.jpg", cfg, demo)
     chaleur(res, public / "chaleur.jpg", cfg, demo)
-    anim_chaleur = animation_chaleur(res, public, cfg, demo)
+    anim_chaleur = animation_chaleur(res, public, cfg, demo, cfg["rendu"].get("animation_images", 12))
     fichiers_calques = []
     for r, (titre, couches) in enumerate(ECRANS_CALQUES, 1):
         nom = f"calques-{r}.jpg"
@@ -264,7 +273,9 @@ def tout_rendre_portrait(res, public, cfg, demo, version):
     for c in res["communes"]:
         ecran_commune(c, res, public / "communes" / f"{c['slug']}.jpg", cfg, demo)
     manifeste = {
-        "version": version, "date": res["date"], "orientation": "portrait",
+        # Suffixe : une station qui passe du paysage au portrait voit une version
+        # différente et retélécharge ses images au lieu de garder les anciennes.
+        "version": version + "-portrait", "date": res["date"], "orientation": "portrait",
         "fichiers": {"carte": "carte.jpg", "sources": "chaleur.jpg", "calques": fichiers_calques},
         # Images à jouer avant l'écran fixe (≈ 2 images/s avec le SPI à 4 MHz)
         "animations": {"sources": anim_chaleur},

@@ -30,7 +30,9 @@ PAS_DEG = 0.0018  # ≈ 200 m
 def niveau(p: float) -> tuple[str, str]:
     """Vocabulaire météorologique et couleur (RVB hexadécimal)."""
     if p < 0.03:
-        return "Ciel dégagé", "#7fb7d9"
+        # Titre de l'œuvre (choix de l'auteur, 25/12) : quand la presse ne
+        # prédit presque rien ici, la station rend son « rapport minoritaire ».
+        return "Rapport minoritaire", "#7fb7d9"
     if p < 0.10:
         return "Voilé", "#c9d66b"
     if p < 0.25:
@@ -40,10 +42,20 @@ def niveau(p: float) -> tuple[str, str]:
     return "Tempête", "#e8336d"
 
 
+def _valide(e: dict) -> bool:
+    """Un fait mal formé (date impossible, champ manquant) est ignoré au lieu
+    d'arrêter tout le calcul de la nuit."""
+    try:
+        date.fromisoformat(e["date"])
+        return all(k in e for k in ("commune", "type", "lon", "lat", "precision", "sources", "gravite"))
+    except (KeyError, TypeError, ValueError):
+        return False
+
+
 def fusionner(evts: list[dict]) -> list[dict]:
     """Un même fait relaté par plusieurs médias ne compte qu'une fois
     (même commune, même type, à un jour près). On garde le nombre d'échos."""
-    evts = sorted(evts, key=lambda e: (e["commune"], e["type"], e["date"]))
+    evts = sorted((e for e in evts if _valide(e)), key=lambda e: (e["commune"], e["type"], e["date"]))
     out: list[dict] = []
     for e in evts:
         d = date.fromisoformat(e["date"])

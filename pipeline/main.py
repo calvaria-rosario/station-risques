@@ -43,8 +43,20 @@ def traiter(nouveaux, cfg, pause=0.0):
             print(f"[extraction] {a['titre'][:60]} : erreur {e}")
             continue  # réessayé au prochain passage
         evs = r.get("evenements", []) if r.get("pertinent") else []
+        evs = [e for e in evs if isinstance(e, dict)]
         for e in evs:
-            e["date"] = e.get("date") or a["date_publication"]
+            # Claude rend parfois une date incomplète ou impossible (« 2026-04 »,
+            # « 31 février ») : on prend alors la date de publication.
+            try:
+                date.fromisoformat(str(e.get("date")))
+            except ValueError:
+                e["date"] = a["date_publication"]
+            if not isinstance(e.get("lieu"), str):
+                e["lieu"] = None
+            try:
+                e["gravite"] = min(max(int(e.get("gravite", 1)), 1), 3)
+            except (TypeError, ValueError):
+                e["gravite"] = 1
             e["sources"] = [a["source"]]
             e["article"] = a["id"]
         evts_bruts += evs
