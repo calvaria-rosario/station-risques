@@ -238,6 +238,9 @@ def carte_six_mois(faits: list[dict], lons, lats, ch: dict) -> dict:
     else:
         habite = terre.copy()
     pop = P.sum()
-    return {"V": taux, "habite": habite, "terre": terre, "jours": jours, "n": n,
+    points = [{"lon": e["lon"], "lat": e["lat"], "type": e["type"], "gravite": e["gravite"],
+               "precision": e["precision"], "sur_route": e["sur_route"], "abords_ecole": e["abords_ecole"]}
+              for e in faits if e["_age"] < jours]
+    return {"V": taux, "habite": habite, "terre": terre, "jours": jours, "n": n, "points": points,
             "population": round(pop) if avec_population else None,
             "taux_ile": n / pop * 10000 if avec_population and pop else None}

@@ -273,3 +273,6 @@ def tout_rendre(res: dict, public: Path, cfg: dict, demo=False):
         "resume": {c["slug"]: round(c["p_point"], 3) for c in res["communes"]},
     }
     (public / "manifest.json").write_text(json.dumps(manifeste, ensure_ascii=False, indent=1))
+    # Version portrait (240 × 320), servie dans public/portrait/ pour la station v3
+    from .portrait import tout_rendre_portrait
+    tout_rendre_portrait(res, public / "portrait", cfg, demo, manifeste["version"])
