@@ -1,6 +1,6 @@
 {
- "version": "2026-12-25T210421-portrait",
- "date": "2026-12-25",
+ "version": "2026-12-26T034821-portrait",
+ "date": "2026-12-26",
  "orientation": "portrait",
  "fichiers": {
   "carte": "carte.jpg",
@@ -49,14 +49,14 @@
  "resume": {
   "ouangani": 0.018,
   "dembeni": 0.018,
-  "mamoudzou": 0.018,
+  "mamoudzou": 0.017,
   "chiconi": 0.015,
   "chirongui": 0.014,
   "bandrele": 0.013,
   "tsingoni": 0.008,
   "koungou": 0.007,
   "sada": 0.005,
-  "acoua": 0.005,
+  "acoua": 0.004,
   "m-tsangamouji": 0.004,
   "pamandzi": 0.004,
   "kani-keli": 0.004,
