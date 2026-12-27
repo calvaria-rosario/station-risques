@@ -1,10 +1,11 @@
 {
- "version": "2026-12-27T035123-portrait",
+ "version": "2026-12-27T134224-portrait",
  "date": "2026-12-27",
  "orientation": "portrait",
  "fichiers": {
   "carte": "carte.jpg",
-  "sources": "chaleur.jpg",
+  "sources": "relief.jpg",
+  "six_mois_plat": "chaleur.jpg",
   "calques": [
    "calques-1.jpg",
    "calques-2.jpg",
@@ -13,18 +14,18 @@
  },
  "animations": {
   "sources": [
-   "chaleur-01.jpg",
-   "chaleur-02.jpg",
-   "chaleur-03.jpg",
-   "chaleur-04.jpg",
-   "chaleur-05.jpg",
-   "chaleur-06.jpg",
-   "chaleur-07.jpg",
-   "chaleur-08.jpg",
-   "chaleur-09.jpg",
-   "chaleur-10.jpg",
-   "chaleur-11.jpg",
-   "chaleur-12.jpg"
+   "relief-01.jpg",
+   "relief-02.jpg",
+   "relief-03.jpg",
+   "relief-04.jpg",
+   "relief-05.jpg",
+   "relief-06.jpg",
+   "relief-07.jpg",
+   "relief-08.jpg",
+   "relief-09.jpg",
+   "relief-10.jpg",
+   "relief-11.jpg",
+   "relief-12.jpg"
   ]
  },
  "communes": {
