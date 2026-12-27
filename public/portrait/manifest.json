@@ -1,6 +1,6 @@
 {
- "version": "2026-12-26T034821-portrait",
- "date": "2026-12-26",
+ "version": "2026-12-27T035123-portrait",
+ "date": "2026-12-27",
  "orientation": "portrait",
  "fichiers": {
   "carte": "carte.jpg",
@@ -48,10 +48,10 @@
  },
  "resume": {
   "ouangani": 0.018,
-  "dembeni": 0.018,
+  "dembeni": 0.017,
   "mamoudzou": 0.017,
   "chiconi": 0.015,
-  "chirongui": 0.014,
+  "chirongui": 0.013,
   "bandrele": 0.013,
   "tsingoni": 0.008,
   "koungou": 0.007,
