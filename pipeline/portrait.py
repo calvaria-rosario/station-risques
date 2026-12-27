@@ -263,8 +263,13 @@ def animation_chaleur(res, dossier, cfg, demo, images=12):
 def tout_rendre_portrait(res, public, cfg, demo, version):
     (public / "communes").mkdir(parents=True, exist_ok=True)
     carte(res, public / "carte.jpg", cfg, demo)
+    # Carte plate « Six mois » : gardée en réserve (chaleur.jpg), plus affichée.
     chaleur(res, public / "chaleur.jpg", cfg, demo)
-    anim_chaleur = animation_chaleur(res, public, cfg, demo, cfg["rendu"].get("animation_images", 12))
+    # 3e écran affiché : l'île en relief sur fond papier (choix de l'auteur, 27/12)
+    from .relief import tout_relief
+    ecran3, anim_ecran3 = tout_relief(res, public, cfg, demo, cfg["rendu"].get("animation_images", 12))
+    for vieux in public.glob("chaleur-[0-9]*.jpg"):     # anciennes images du fondu à plat
+        vieux.unlink()
     fichiers_calques = []
     for r, (titre, couches) in enumerate(ECRANS_CALQUES, 1):
         nom = f"calques-{r}.jpg"
@@ -276,9 +281,10 @@ def tout_rendre_portrait(res, public, cfg, demo, version):
         # Suffixe : une station qui passe du paysage au portrait voit une version
         # différente et retélécharge ses images au lieu de garder les anciennes.
         "version": version + "-portrait", "date": res["date"], "orientation": "portrait",
-        "fichiers": {"carte": "carte.jpg", "sources": "chaleur.jpg", "calques": fichiers_calques},
+        "fichiers": {"carte": "carte.jpg", "sources": ecran3, "six_mois_plat": "chaleur.jpg",
+                     "calques": fichiers_calques},
         # Images à jouer avant l'écran fixe (≈ 2 images/s avec le SPI à 4 MHz)
-        "animations": {"sources": anim_chaleur},
+        "animations": {"sources": anim_ecran3},
         "communes": {c["slug"]: f"communes/{c['slug']}.jpg" for c in res["communes"]},
         "resume": {c["slug"]: round(c["p_point"], 3) for c in res["communes"]},
     }
