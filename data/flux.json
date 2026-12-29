@@ -1,11 +1,11 @@
 {
- "date": "2026-12-28",
+ "date": "2026-12-29",
  "flux": {
   "Le Journal de Mayotte": {
    "origine": "Mayotte",
    "adresse": "https://lejournaldemayotte.yt/feed/",
    "entrees": 30,
-   "retenues": 0
+   "retenues": 1
   },
   "Mayotte Hebdo": {
    "origine": "Mayotte",
@@ -17,7 +17,7 @@
    "origine": "Mayotte",
    "adresse": "https://www.linfokwezi.fr/feed/",
    "entrees": 10,
-   "retenues": 0
+   "retenues": 1
   },
   "Imaz Press Réunion": {
    "origine": "La Réunion",
