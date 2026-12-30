@@ -1,11 +1,11 @@
 {
- "date": "2026-12-29",
+ "date": "2026-12-30",
  "flux": {
   "Le Journal de Mayotte": {
    "origine": "Mayotte",
    "adresse": "https://lejournaldemayotte.yt/feed/",
    "entrees": 30,
-   "retenues": 1
+   "retenues": 0
   },
   "Mayotte Hebdo": {
    "origine": "Mayotte",

@@ -1,6 +1,6 @@
 {
- "version": "2026-12-29T050252-portrait",
- "date": "2026-12-29",
+ "version": "2026-12-30T035422-portrait",
+ "date": "2026-12-30",
  "orientation": "portrait",
  "fichiers": {
   "carte": "carte.jpg",
@@ -60,7 +60,7 @@
   "acoua": 0.004,
   "m-tsangamouji": 0.004,
   "kani-keli": 0.004,
-  "pamandzi": 0.004,
+  "pamandzi": 0.003,
   "boueni": 0.003,
   "dzaoudzi": 0.003,
   "bandraboua": 0.002,
