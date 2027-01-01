@@ -1,6 +1,6 @@
 {
- "version": "2026-12-31T035322",
- "date": "2026-12-31",
+ "version": "2027-01-01T035648",
+ "date": "2027-01-01",
  "fichiers": {
   "carte": "carte.jpg",
   "sources": "chaleur.jpg"
@@ -26,8 +26,8 @@
  },
  "resume": {
   "ouangani": 0.017,
-  "dembeni": 0.017,
-  "mamoudzou": 0.017,
+  "dembeni": 0.016,
+  "mamoudzou": 0.016,
   "chiconi": 0.014,
   "chirongui": 0.014,
   "bandrele": 0.014,
@@ -41,6 +41,6 @@
   "boueni": 0.003,
   "dzaoudzi": 0.003,
   "bandraboua": 0.002,
-  "m-tsamboro": 0.002
+  "m-tsamboro": 0.001
  }
 }
