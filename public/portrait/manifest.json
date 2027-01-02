@@ -1,6 +1,6 @@
 {
- "version": "2027-01-01T035648-portrait",
- "date": "2027-01-01",
+ "version": "2027-01-02T034741-portrait",
+ "date": "2027-01-02",
  "orientation": "portrait",
  "fichiers": {
   "carte": "carte.jpg",
@@ -53,7 +53,7 @@
   "mamoudzou": 0.016,
   "chiconi": 0.014,
   "chirongui": 0.014,
-  "bandrele": 0.014,
+  "bandrele": 0.013,
   "tsingoni": 0.007,
   "koungou": 0.006,
   "sada": 0.005,
